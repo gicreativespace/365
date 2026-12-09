@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>డిజిటల్ మన బడి 365 · MPMP School, Dagguluru</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --primary: #1b6b3a;
+      --primary-light: #279654;
+      --accent: #f59e0b;
+      --bg: #f3faf6;
+      --card: #ffffff;
+      --text: #163022;
+      --muted: #557061;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Noto Sans Telugu', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+    header {
+      background: linear-gradient(135deg, #165b31, #279654);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 46px; height: 46px; border-radius: 10px; background: #fff; padding: 3px; }
+    .brand h1 { font-size: 1.15rem; line-height: 1.25; }
+    .brand p { font-size: 0.8rem; opacity: 0.92; }
+
+    .header-badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .lang-btn {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    main { max-width: 980px; margin: 18px auto; padding: 0 14px; }
+
+    .today-bar {
+      background: #fff8e6;
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+      padding: 10px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .welcome-hero {
+      background: linear-gradient(135deg, #e6f7ed, #d1fae5);
+      border: 2px solid #86efac;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .mascot-box {
+      flex: 0 0 110px;
+      text-align: center;
+      background: transparent;
+    }
+    .mascot-img {
+      width: 105px;
+      height: 105px;
+      object-fit: contain;
+      background: transparent !important;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.14));
+      animation: floatMascot 3s ease-in-out infinite;
+    }
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .mascot-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+    .welcome-center { flex: 1; text-align: center; }
+    .welcome-center h2 { font-size: 1.25rem; color: #14532d; margin-bottom: 6px; }
+    .welcome-center p { font-size: 0.95rem; color: #1e462f; margin-bottom: 12px; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(27,107,58,0.25);
+    }
+    .btn-primary:hover { background: var(--primary-light); }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 2px solid #d1e7da;
+      padding: 11px 8px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      margin-bottom: 18px;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .day-badge {
+      background: #dcfce7;
+      color: #166534;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .speak-btn {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .question-text { font-size: 1.2rem; font-weight: 700; margin: 12px 0 16px; }
+    .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .opt-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #f0fdf4; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .month-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .month-pill {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .month-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      gap: 8px;
+    }
+    .cal-day {
+      background: #fff;
+      border: 2px solid #d1e7da;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .cal-day.done { background: #dcfce7; border-color: #16a34a; }
+    .cal-day.today { border-color: #f59e0b; box-shadow: 0 0 0 2px #fde68a; }
+    .cal-day small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .cal-day strong { font-size: 1.05rem; }
+
+    .pad-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .letter-selector {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 0;
+      margin-bottom: 12px;
+    }
+    .ltr-chip {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ltr-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .canvas-wrap {
+      display: flex;
+      justify-content: center;
+      background: #fefce8;
+      border: 2px dashed #eab308;
+      border-radius: 18px;
+      padding: 12px;
+    }
+    canvas#writingPad {
+      background: #ffffff;
+      border-radius: 14px;
+      touch-action: none;
+      cursor: crosshair;
+      max-width: 100%;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .wish-modal {
+      background: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      border: 3px solid #22c55e;
+      animation: popIn 0.25s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .wish-modal img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      background: transparent !important;
+      mix-blend-mode: multiply;
+      margin-bottom: 10px;
+    }
+    .wish-modal h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 8px; }
+    .wish-modal p { font-size: 1rem; margin-bottom: 16px; color: var(--text); }
+
+    @media (max-width: 600px) {
+      .welcome-hero { flex-direction: column; text-align: center; }
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="./icon-192.png" alt="Digital Mana Badi Logo" />
+      <div>
+        <h1 id="appTitle">డిజిటల్ మన బడి 365</h1>
+        <p>MPMP School, Dagguluru · 1 నుండి 5వ తరగతి</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="pill">⭐ <span id="starCount">0</span></span>
+      <span class="pill">✅ <span id="doneCount">0</span>/365</span>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">తెలుగు / EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="today-bar">
+      <span id="todayDateDisplay">📅 లోడ్ అవుతోంది...</span>
+      <span id="todayDayNumberBadge">రోజు 1 / 365</span>
+    </div>
+
+    <section class="welcome-hero">
+      <div class="mascot-box">
+        <img class="mascot-img" src="./suri.png" alt="Suri" />
+        <div class="mascot-name">సూరి (Suri)</div>
+      </div>
+      <div class="welcome-center">
+        <h2 id="welcomeHeading">స్వాగతం పిల్లలు! 🎉</h2>
+        <p id="welcomeSub">మన సూరి – గిరితో కలిసి 365 రోజులు ఆడుతూ పాడుతూ కొత్త విషయాలు నేర్చుకుందాం!</p>
+        <button class="btn-primary" onclick="switchTab('daily')" id="startTodayBtn">🚀 ఈ రోజు ప్రశ్న ఆడండి</button>
+      </div>
+      <div class="mascot-box">
+        <img class="mascot-img" src="./giri.png" alt="Giri" />
+        <div class="mascot-name">గిరి (Giri)</div>
+      </div>
+    </section>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="daily" onclick="switchTab('daily')">🎯 ఈ రోజు సవాలు</button>
+      <button class="tab-btn" data-tab="pad" onclick="switchTab('pad')">✍️ అక్షరాల పలక</button>
+      <button class="tab-btn" data-tab="calendar" onclick="switchTab('calendar')">📅 365 క్యాలెండర్</button>
+      <button class="tab-btn" data-tab="subjects" onclick="switchTab('subjects')">📚 విషయాలు</button>
+    </div>
+
+    <div id="tab-daily" class="section active">
+      <div class="card">
+        <div class="q-header">
+          <span class="day-badge" id="qDateLabel">రోజు 1</span>
+          <button class="speak-btn" onclick="speakCurrentQuestion()">🔊 వినండి / Listen</button>
+        </div>
+        <div class="question-text" id="questionText"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <p id="feedbackMsg" style="margin-top:14px; font-weight:700;"></p>
+      </div>
+    </div>
+
+    <div id="tab-pad" class="section">
+      <div class="card">
+        <div class="pad-controls">
+          <strong id="padTitle">✍️ చుక్కల లోపల మాత్రమే అక్షరం దిద్దండి:</strong>
+          <div style="display:flex; gap:8px;">
+            <button class="speak-btn" onclick="speakPadLetter()">🔊 అక్షరం వినండి</button>
+            <button class="speak-btn" onclick="clearWritingPad()">🧹 తుడవండి (Clear)</button>
+          </div>
+        </div>
+        <div class="letter-selector" id="letterSelector"></div>
+        <div class="canvas-wrap">
+          <canvas id="writingPad" width="320" height="320"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-calendar" class="section">
+      <div class="card">
+        <h3 style="margin-bottom:10px;">📅 365 రోజుల క్యాలెండర్ (ప్రతి రోజు కొత్త ప్రశ్న)</h3>
+        <div class="month-pills" id="monthPills"></div>
+        <div class="cal-grid" id="calendarGrid"></div>
+      </div>
+    </div>
+
+    <div id="tab-subjects" class="section">
+      <div class="card">
+        <h3 style="margin-bottom:12px;">📚 విషయాలు (Subjects)</h3>
+        <div class="options-grid" id="subjectCards"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="wishModal">
+    <div class="wish-modal">
+      <img id="wishMascotImg" src="./suri.png" alt="Mascot" />
+      <h3 id="wishMascotName">సూరి (Suri)</h3>
+      <p id="wishMessage">శభాష్! చాలా బాగా రాశావు!</p>
+      <button class="btn-primary" onclick="closeWishModal()">ధన్యవాదాలు / Continue 🎉</button>
+    </div>
+  </div>
+
+  <script src="./curriculum-data.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    const D = window.DMB_DATA;
+    let lang = localStorage.getItem('dmb_lang') || 'te';
+    let stars = Number(localStorage.getItem('dmb_stars') || 0);
+    let completedDays = JSON.parse(localStorage.getItem('dmb_done_days') || '[]');
+    let userInteracted = false;
+
+    document.addEventListener('pointerdown', () => { userInteracted = true; }, { once: true });
+
+    function safeSpeak(text, speechLang) {
+      if (!userInteracted || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = speechLang || (lang === 'te' ? 'te-IN' : 'en-IN');
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function getTodayDayOfYear() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const diff = now - start;
+      const oneDay = 1000 * 60 * 60 * 24;
+      const dayNum = Math.floor(diff / oneDay);
+      return Math.min(Math.max(dayNum, 1), 365);
+    }
+
+    let selectedDay = getTodayDayOfYear();
+    let selectedMonth = new Date().getMonth() + 1;
+    let currentPadLetter = "అ";
+    let padRewarded = false;
+
+    function renderHomeDate() {
+      const now = new Date();
+      const teStr = now.toLocaleDateString('te-IN', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+      const enStr = now.toLocaleDateString('en-IN', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+      const todayNum = getTodayDayOfYear();
+      document.getElementById('todayDateDisplay').innerHTML =
+        `📅 ఈ రోజు తేదీ: <strong>${teStr}</strong> (${enStr})`;
+      document.getElementById('todayDayNumberBadge').textContent =
+        lang === 'te' ? `రోజు ${todayNum} / 365` : `Day ${todayNum} / 365`;
+    }
+
+    function updateStatsUI() {
+      document.getElementById('starCount').textContent = stars;
+      document.getElementById('doneCount').textContent = completedDays.length;
+    }
+
+    function toggleLang() {
+      lang = lang === 'te' ? 'en' : 'te';
+      localStorage.setItem('dmb_lang', lang);
+      renderHomeDate();
+      renderDailyQuestion(selectedDay);
+      renderCalendar();
+      renderSubjects();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.section').forEach(s => {
+        s.classList.toggle('active', s.id === `tab-${tabName}`);
+      });
+      if (tabName === 'pad') initWritingPad(currentPadLetter);
+      if (tabName === 'calendar') renderCalendar();
+    }
+
+    function renderDailyQuestion(dayNum) {
+      selectedDay = dayNum;
+      const item = D.daily365[dayNum - 1] || D.daily365[0];
+      const qText = lang === 'te' ? item.qTe : item.qEn;
+      const opts = lang === 'te' ? item.optsTe : item.optsEn;
+      const ans = lang === 'te' ? item.ansTe : item.ansEn;
+
+      document.getElementById('qDateLabel').textContent =
+        lang === 'te' ? `📅 ${item.cal.labelTe} · రోజు ${item.day}` : `📅 ${item.cal.labelEn} · Day ${item.day}`;
+      document.getElementById('questionText').textContent = `${item.icon} ${qText}`;
+      document.getElementById('feedbackMsg').textContent = '';
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+
+      const shuffled = [...opts].sort((a, b) => a.localeCompare(b));
+      shuffled.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (opt === ans) {
+            btn.classList.add('correct');
+            if (!completedDays.includes(dayNum)) {
+              completedDays.push(dayNum);
+              stars += 5;
+              localStorage.setItem('dmb_done_days', JSON.stringify(completedDays));
+              localStorage.setItem('dmb_stars', String(stars));
+              updateStatsUI();
+            }
+            document.getElementById('feedbackMsg').textContent =
+              lang === 'te' ? '🎉 అద్భుతం! సరైన సమాధానం (+5 ⭐)' : '🎉 Awesome! Correct Answer (+5 ⭐)';
+            triggerRandomMascotWish();
+          } else {
+            btn.classList.add('wrong');
+            document.getElementById('feedbackMsg').textContent =
+              lang === 'te' ? '😊 మళ్ళీ ప్రయత్నించండి!' : '😊 Try again!';
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function speakCurrentQuestion() {
+      const item = D.daily365[selectedDay - 1];
+      if (!item) return;
+      safeSpeak(lang === 'te' ? item.qTe : item.qEn);
+    }
+
+    function triggerRandomMascotWish() {
+      const isSuri = Math.random() < 0.5;
+      const mascotKey = isSuri ? 'suri' : 'giri';
+      const lines = D.voiceLines[mascotKey];
+      const msgTe = lines.praiseTe[Math.floor(Math.random() * lines.praiseTe.length)];
+      const msgEn = lines.praiseEn[Math.floor(Math.random() * lines.praiseEn.length)];
+
+      document.getElementById('wishMascotImg').src = isSuri ? './suri.png' : './giri.png';
+      document.getElementById('wishMascotName').textContent = isSuri ? 'సూరి (Suri)' : 'గిరి (Giri)';
+      document.getElementById('wishMessage').textContent = `${msgTe} (${msgEn})`;
+      document.getElementById('wishModal').classList.add('open');
+      safeSpeak(lang === 'te' ? msgTe : msgEn);
+    }
+
+    function closeWishModal() {
+      document.getElementById('wishModal').classList.remove('open');
+    }
+
+    function buildLetterChips() {
+      const container = document.getElementById('letterSelector');
+      const letters = [...D.telugu.achulu, ...D.telugu.hallulu.slice(0, 15), ...D.english.alphabet.map(a => a[0])];
+      container.innerHTML = '';
+      letters.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'ltr-chip' + (ch === currentPadLetter ? ' active' : '');
+        btn.textContent = ch;
+        btn.onclick = () => {
+          currentPadLetter = ch;
+          document.querySelectorAll('.ltr-chip').forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+          initWritingPad(ch);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function initWritingPad(letter) {
+      const canvas = document.getElementById('writingPad');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      padRewarded = false;
+      let isDrawing = false;
+      let insidePoints = 0;
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.font = "bold 205px 'Noto Sans Telugu', 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.setLineDash([8, 8]);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#1b6b3a";
+      ctx.strokeText(letter, w / 2, h / 2 + 8);
+      ctx.restore();
+
+      const maskCanvas = document.createElement('canvas');
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+      const mCtx = maskCanvas.getContext('2d');
+      mCtx.font = "bold 205px 'Noto Sans Telugu', 'Segoe UI', sans-serif";
+      mCtx.textAlign = "center";
+      mCtx.textBaseline = "middle";
+      mCtx.lineWidth = 30;
+      mCtx.strokeStyle = "#000";
+      mCtx.fillStyle = "#000";
+      mCtx.strokeText(letter, w / 2, h / 2 + 8);
+      mCtx.fillText(letter, w / 2, h / 2 + 8);
+      const maskPixels = mCtx.getImageData(0, 0, w, h).data;
+
+      function isInsideLetterDots(x, y) {
+        const px = Math.floor(x);
+        const py = Math.floor(y);
+        if (px < 0 || py < 0 || px >= w || py >= h) return false;
+        return maskPixels[(py * w + px) * 4 + 3] > 0;
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = w / rect.width;
+        const scaleY = h / rect.height;
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+      }
+
+      canvas.onpointerdown = (e) => {
+        const { x, y } = getPos(e);
+        if (isInsideLetterDots(x, y)) {
+          isDrawing = true;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+        }
+      };
+
+      canvas.onpointermove = (e) => {
+        if (!isDrawing) return;
+        const { x, y } = getPos(e);
+        if (isInsideLetterDots(x, y)) {
+          ctx.lineWidth = 15;
+          ctx.lineCap = "round";
+          ctx.strokeStyle = "#f97316";
+          ctx.lineTo(x, y);
+          ctx.stroke();
+          insidePoints++;
+          if (insidePoints >= 70 && !padRewarded) {
+            padRewarded = true;
+            stars += 2;
+            localStorage.setItem('dmb_stars', String(stars));
+            updateStatsUI();
+            triggerRandomMascotWish();
+          }
+        } else {
+          ctx.beginPath();
+        }
+      };
+
+      canvas.onpointerup = () => { isDrawing = false; };
+      canvas.onpointerleave = () => { isDrawing = false; };
+    }
+
+    function clearWritingPad() {
+      initWritingPad(currentPadLetter);
+    }
+
+    function speakPadLetter() {
+      safeSpeak(currentPadLetter);
+    }
+
+    function renderCalendar() {
+      const pillsEl = document.getElementById('monthPills');
+      const gridEl = document.getElementById('calendarGrid');
+      const todayNum = getTodayDayOfYear();
+
+      pillsEl.innerHTML = '';
+      D.months.forEach(mObj => {
+        const p = document.createElement('button');
+        p.className = 'month-pill' + (mObj.m === selectedMonth ? ' active' : '');
+        p.textContent = lang === 'te' ? `${mObj.nameTe} (${mObj.days})` : `${mObj.nameEn} (${mObj.days})`;
+        p.onclick = () => {
+          selectedMonth = mObj.m;
+          renderCalendar();
+        };
+        pillsEl.appendChild(p);
+      });
+
+      const activeMonth = D.months.find(m => m.m === selectedMonth) || D.months[0];
+      gridEl.innerHTML = '';
+      for (let d = activeMonth.start; d <= activeMonth.end; d++) {
+        const item = D.daily365[d - 1];
+        const cell = document.createElement('div');
+        const isDone = completedDays.includes(d);
+        cell.className = 'cal-day' + (isDone ? ' done' : '') + (d === todayNum ? ' today' : '');
+        cell.innerHTML = `
+          <small>${lang === 'te' ? activeMonth.nameTe : activeMonth.nameEn}</small>
+          <strong>${item.cal.date}</strong>
+          <small>${isDone ? '✅' : item.icon}</small>
+        `;
+        cell.onclick = () => {
+          renderDailyQuestion(d);
+          switchTab('daily');
+        };
+        gridEl.appendChild(cell);
+      }
+    }
+
+    function renderSubjects() {
+      const container = document.getElementById('subjectCards');
+      container.innerHTML = '';
+      D.subjects.forEach(sub => {
+        const card = document.createElement('div');
+        card.className = 'opt-btn';
+        card.style.borderColor = sub.color;
+        card.innerHTML = `<div style="font-size:1.6rem;">${sub.icon}</div><div>${lang === 'te' ? sub.te : sub.en}</div>`;
+        card.onclick = () => {
+          const match = D.daily365.find(q => q.subject === sub.id && !completedDays.includes(q.day))
+            || D.daily365.find(q => q.subject === sub.id);
+          if (match) {
+            renderDailyQuestion(match.day);
+            switchTab('daily');
+          }
+        };
+        container.appendChild(card);
+      });
+    }
+
+    renderHomeDate();
+    updateStatsUI();
+    renderDailyQuestion(selectedDay);
+    buildLetterChips();
+    renderCalendar();
+    renderSubjects();
+  </script>
+</body>
+</html>
